@@ -24,7 +24,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
-using YamlDotNet.Core.ObjectPool;
 using YamlDotNet.Core.Tokens;
 
 namespace YamlDotNet.Core
@@ -78,6 +77,50 @@ namespace YamlDotNet.Core
         private Token? previous;
         private Anchor? previousAnchor;
         private readonly int maxKeySize;
+
+        // The scanner is single-threaded, so StringBuilder instances can be cached per
+        // instance instead of renting from the shared (concurrent) StringBuilderPool.
+        // At most 4 builders are in use at any time (ScanPlainScalar / ScanFlowScalar).
+        private readonly StringBuilder?[] builderCache = new StringBuilder?[8];
+        private int builderCacheCount;
+
+        private RentedBuilder RentBuilder()
+        {
+            StringBuilder builder;
+            if (builderCacheCount > 0)
+            {
+                builder = builderCache[--builderCacheCount]!;
+                builderCache[builderCacheCount] = null;
+            }
+            else
+            {
+                builder = new StringBuilder(64);
+            }
+            return new RentedBuilder(this, builder);
+        }
+
+        private void ReturnBuilder(StringBuilder builder)
+        {
+            if (builder.Capacity <= 4096 && builderCacheCount < builderCache.Length)
+            {
+                builder.Clear();
+                builderCache[builderCacheCount++] = builder;
+            }
+        }
+
+        private readonly struct RentedBuilder : IDisposable
+        {
+            private readonly Scanner scanner;
+            public readonly StringBuilder Builder;
+
+            public RentedBuilder(Scanner scanner, StringBuilder builder)
+            {
+                this.scanner = scanner;
+                Builder = builder;
+            }
+
+            public void Dispose() => scanner.ReturnBuilder(Builder);
+        }
 
         private bool IsDocumentStart() =>
             !analyzer.EndOfInput &&
@@ -649,7 +692,7 @@ namespace YamlDotNet.Core
                     Skip();
                 }
 
-                using var textBuilder = StringBuilderPool.Rent();
+                using var textBuilder = RentBuilder();
                 var text = textBuilder.Builder;
                 while (!analyzer.IsBreakOrZero())
                 {
@@ -1302,7 +1345,7 @@ namespace YamlDotNet.Core
             //     '[', ']', '{', '}' and ','
             // ref: https://yaml.org/spec/1.2/spec.html#id2785586
 
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
             while (!analyzer.IsWhiteBreakOrZero())
             {
@@ -1478,13 +1521,13 @@ namespace YamlDotNet.Core
         /// </summary>
         private Scalar ScanBlockScalar(bool isLiteral)
         {
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
 
-            using var leadingBreakBuilder = StringBuilderPool.Rent();
+            using var leadingBreakBuilder = RentBuilder();
             var leadingBreak = leadingBreakBuilder.Builder;
 
-            using var trailingBreaksBuilder = StringBuilderPool.Rent();
+            using var trailingBreaksBuilder = RentBuilder();
             var trailingBreaks = trailingBreaksBuilder.Builder;
 
             var chomping = 0;
@@ -1808,16 +1851,16 @@ namespace YamlDotNet.Core
 
             // Consume the content of the quoted scalar.
 
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
 
-            using var whitespacesBuilder = StringBuilderPool.Rent();
+            using var whitespacesBuilder = RentBuilder();
             var whitespaces = whitespacesBuilder.Builder;
 
-            using var leadingBreakBuilder = StringBuilderPool.Rent();
+            using var leadingBreakBuilder = RentBuilder();
             var leadingBreak = leadingBreakBuilder.Builder;
 
-            using var trailingBreaksBuilder = StringBuilderPool.Rent();
+            using var trailingBreaksBuilder = RentBuilder();
             var trailingBreaks = trailingBreaksBuilder.Builder;
 
             var hasLeadingBlanks = false;
@@ -2115,16 +2158,16 @@ namespace YamlDotNet.Core
 
         private Scalar ScanPlainScalar(ref bool isMultiline)
         {
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
 
-            using var whitespacesBuilder = StringBuilderPool.Rent();
+            using var whitespacesBuilder = RentBuilder();
             var whitespaces = whitespacesBuilder.Builder;
 
-            using var leadingBreakBuilder = StringBuilderPool.Rent();
+            using var leadingBreakBuilder = RentBuilder();
             var leadingBreak = leadingBreakBuilder.Builder;
 
-            using var trailingBreaksBuilder = StringBuilderPool.Rent();
+            using var trailingBreaksBuilder = RentBuilder();
             var trailingBreaks = trailingBreaksBuilder.Builder;
 
             var hasLeadingBlanks = false;
@@ -2326,7 +2369,7 @@ namespace YamlDotNet.Core
         /// </summary>
         private string ScanDirectiveName(in Mark start)
         {
-            using var nameBuilder = StringBuilderPool.Rent();
+            using var nameBuilder = RentBuilder();
             var name = nameBuilder.Builder;
 
             // Consume the directive name.
@@ -2445,7 +2488,7 @@ namespace YamlDotNet.Core
 
         private string ScanTagUri(string? head, Mark start)
         {
-            using var tagBuilder = StringBuilderPool.Rent();
+            using var tagBuilder = RentBuilder();
             var tag = tagBuilder.Builder;
 
             if (head != null && head.Length > 1)
@@ -2590,7 +2633,7 @@ namespace YamlDotNet.Core
 
             // Copy the '!' character.
 
-            using var tagHandleBuilder = StringBuilderPool.Rent();
+            using var tagHandleBuilder = RentBuilder();
             var tagHandle = tagHandleBuilder.Builder;
             tagHandle.Append(ReadCurrentCharacter());
 
