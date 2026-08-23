@@ -140,17 +140,9 @@ namespace YamlDotNet.Core
 
         private bool IsDocumentIndicator() => IsDocumentStart() || IsDocumentEnd();
 
-        // Character classification working on an already-peeked character. The hot scanning
-        // loops peek each character once and classify it with these helpers instead of
-        // peeking the buffer repeatedly through the analyzer.
-        private static bool IsWhiteChar(char c) => c is ' ' or '\t';
-
-        private static bool IsBreakChar(char c) => c is '\r' or '\n' or '\x85' or '\u2028' or '\u2029';
-
-        private static bool IsBreakOrZeroChar(char c) => c == '\0' || IsBreakChar(c);
-
-        private static bool IsWhiteBreakOrZeroChar(char c) => c is ' ' or '\t' or '\0' or '\r' or '\n' or '\x85' or '\u2028' or '\u2029';
-
+        // Characters that cannot start a plain scalar. The general character classes
+        // (breaks, whitespace) live in CharacterClasses; the hot scanning loops peek each
+        // character once and classify the value instead of peeking the buffer repeatedly.
         private static bool IsPlainScalarIndicatorChar(char c) =>
             c is '-' or '?' or ':' or ',' or '[' or ']' or '{' or '}'
               or '#' or '&' or '*' or '!' or '|' or '>' or '\'' or '"'
@@ -462,7 +454,7 @@ namespace YamlDotNet.Core
 
             if (c == '-')
             {
-                if (IsWhiteBreakOrZeroChar(c1))
+                if (CharacterClasses.IsWhiteBreakOrZero(c1))
                 {
                     FetchBlockEntry();
                     return;
@@ -476,9 +468,9 @@ namespace YamlDotNet.Core
             // Is it the key indicator?
 
             if (c == '?' &&
-                (flowLevel > 0 || IsWhiteBreakOrZeroChar(c1)))
+                (flowLevel > 0 || CharacterClasses.IsWhiteBreakOrZero(c1)))
             {
-                if (IsWhiteBreakOrZeroChar(c1))
+                if (CharacterClasses.IsWhiteBreakOrZero(c1))
                 {
                     FetchKey();
                     return;
@@ -487,11 +479,11 @@ namespace YamlDotNet.Core
 
             // Is it the value indicator?
             if (c == ':' &&
-                (flowLevel > 0 || IsWhiteBreakOrZeroChar(c1)) &&
+                (flowLevel > 0 || CharacterClasses.IsWhiteBreakOrZero(c1)) &&
                 !(simpleKeyAllowed && flowLevel > 0) &&
                 !(flowScalarFetched && c1 == ':'))
             {
-                if (IsWhiteBreakOrZeroChar(c1) || c1 == ',' || flowScalarFetched || flowCollectionFetched || startFlowCollectionFetched)
+                if (CharacterClasses.IsWhiteBreakOrZero(c1) || c1 == ',' || flowScalarFetched || flowCollectionFetched || startFlowCollectionFetched)
                 {
                     FetchValue();
                     return;
@@ -573,12 +565,12 @@ namespace YamlDotNet.Core
             // The last rule is more restrictive than the specification requires.
 
 
-            var isInvalidPlainScalarCharacter = IsWhiteBreakOrZeroChar(c) || IsPlainScalarIndicatorChar(c);
+            var isInvalidPlainScalarCharacter = CharacterClasses.IsWhiteBreakOrZero(c) || IsPlainScalarIndicatorChar(c);
 
             var isPlainScalar =
                 !isInvalidPlainScalarCharacter ||
-                (c == '-' && !IsWhiteChar(c1)) ||
-                (c is '?' or ':' && !IsWhiteBreakOrZeroChar(c1)) ||
+                (c == '-' && !CharacterClasses.IsWhite(c1)) ||
+                (c is '?' or ':' && !CharacterClasses.IsWhiteBreakOrZero(c1)) ||
                 (simpleKeyAllowed && flowLevel > 0);
 
             if (isPlainScalar)
@@ -611,7 +603,7 @@ namespace YamlDotNet.Core
                 throw new SyntaxErrorException("While scanning a mapping, found invalid tab as indentation.");
             }
 
-            if (IsWhiteBreakOrZeroChar(c))
+            if (CharacterClasses.IsWhiteBreakOrZero(c))
             {
                 Skip();
                 return;
@@ -681,7 +673,7 @@ namespace YamlDotNet.Core
 
                 // If it is a line break, eat it.
 
-                if (IsBreakChar(c))
+                if (CharacterClasses.IsBreak(c))
                 {
                     SkipLine();
 
@@ -720,7 +712,7 @@ namespace YamlDotNet.Core
                 using var textBuilder = RentBuilder();
                 var text = textBuilder.Builder;
                 var c = buffer.Peek(0);
-                while (!IsBreakOrZeroChar(c))
+                while (!CharacterClasses.IsBreakOrZero(c))
                 {
                     text.Append(c);
                     Skip();
@@ -2237,7 +2229,7 @@ namespace YamlDotNet.Core
                 while (true)
                 {
                     var c = buffer.Peek(0);
-                    if (IsWhiteBreakOrZeroChar(c))
+                    if (CharacterClasses.IsWhiteBreakOrZero(c))
                     {
                         break;
                     }
@@ -2246,7 +2238,7 @@ namespace YamlDotNet.Core
 
                     if (c == ':' &&
                         !isAliasValue &&
-                        (IsWhiteBreakOrZeroChar(buffer.Peek(1)) ||
+                        (CharacterClasses.IsWhiteBreakOrZero(buffer.Peek(1)) ||
                          (flowLevel > 0 && buffer.Peek(1) == ',')) ||
                         (flowLevel > 0 && c is ',' or '[' or ']' or '{' or '}'))
                     {
@@ -2312,7 +2304,7 @@ namespace YamlDotNet.Core
                 // Is it the end?
 
                 var blank = buffer.Peek(0);
-                if (!(IsWhiteChar(blank) || IsBreakChar(blank)))
+                if (!(CharacterClasses.IsWhite(blank) || CharacterClasses.IsBreak(blank)))
                 {
                     break;
                 }
@@ -2322,7 +2314,7 @@ namespace YamlDotNet.Core
                 while (true)
                 {
                     blank = buffer.Peek(0);
-                    if (IsWhiteChar(blank))
+                    if (CharacterClasses.IsWhite(blank))
                     {
                         // Check for tab character that abuse indentation.
 
@@ -2339,7 +2331,7 @@ namespace YamlDotNet.Core
                         }
                         Skip();
                     }
-                    else if (IsBreakChar(blank))
+                    else if (CharacterClasses.IsBreak(blank))
                     {
                         isMultiline = true;
 

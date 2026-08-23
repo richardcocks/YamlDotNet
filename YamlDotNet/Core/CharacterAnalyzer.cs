@@ -127,12 +127,12 @@ namespace YamlDotNet.Core
 
         public bool IsWhite(int offset = 0)
         {
-            return IsSpace(offset) || IsTab(offset);
+            return CharacterClasses.IsWhite(Buffer.Peek(offset));
         }
 
         public bool IsBreak(int offset = 0)
         {
-            return Check("\r\n\x85\x2028\x2029", offset);
+            return CharacterClasses.IsBreak(Buffer.Peek(offset));
         }
 
         public bool IsCrLf(int offset = 0)
@@ -142,12 +142,12 @@ namespace YamlDotNet.Core
 
         public bool IsBreakOrZero(int offset = 0)
         {
-            return IsBreak(offset) || IsZero(offset);
+            return CharacterClasses.IsBreakOrZero(Buffer.Peek(offset));
         }
 
         public bool IsWhiteBreakOrZero(int offset = 0)
         {
-            return IsWhite(offset) || IsBreakOrZero(offset);
+            return CharacterClasses.IsWhiteBreakOrZero(Buffer.Peek(offset));
         }
 
         public bool Check(char expected, int offset = 0)
