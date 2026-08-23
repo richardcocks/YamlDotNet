@@ -37,8 +37,8 @@ namespace YamlDotNet.Core
 
         public static bool IsBreak(char c) => c is '\r' or '\n' or NextLine or LineSeparator or ParagraphSeparator;
 
-        public static bool IsBreakOrZero(char c) => c == '\0' || IsBreak(c);
+        public static bool IsBreakOrZero(char c) => c is '\0' or '\r' or '\n' or NextLine or LineSeparator or ParagraphSeparator;
 
-        public static bool IsWhiteBreakOrZero(char c) => c is ' ' or '\t' or '\0' || IsBreak(c);
+        public static bool IsWhiteBreakOrZero(char c) => c is ' ' or '\t' or '\0' or '\r' or '\n' or NextLine or LineSeparator or ParagraphSeparator;
     }
 }
