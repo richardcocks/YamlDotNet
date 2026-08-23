@@ -1,0 +1,2767 @@
+# service configuration
+service:
+  name: payments-api
+  port: 8443
+  tls: true
+  timeouts:
+    connect: 5s
+    read: 30s
+records:
+  - id: 0
+    name: record-0
+    enabled: false
+    score: 7.979
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 0 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 1
+    name: record-1
+    enabled: true
+    score: 23.279
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 1 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 2
+    name: record-2
+    enabled: false
+    score: 10.100
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 2 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 3
+    name: record-3
+    enabled: true
+    score: 27.797
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 3 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 4
+    name: record-4
+    enabled: false
+    score: 63.568
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 4 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 5
+    name: record-5
+    enabled: true
+    score: 36.483
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 5 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 6
+    name: record-6
+    enabled: false
+    score: 37.018
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 6 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 7
+    name: record-7
+    enabled: true
+    score: 20.951
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 7 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 8
+    name: record-8
+    enabled: false
+    score: 26.698
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 8 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 9
+    name: record-9
+    enabled: true
+    score: 93.665
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 9 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 10
+    name: record-10
+    enabled: false
+    score: 64.804
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 10 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 11
+    name: record-11
+    enabled: true
+    score: 60.913
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 11 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 12
+    name: record-12
+    enabled: false
+    score: 17.114
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 12 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 13
+    name: record-13
+    enabled: true
+    score: 72.913
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 13 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 14
+    name: record-14
+    enabled: false
+    score: 16.340
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 14 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 15
+    name: record-15
+    enabled: true
+    score: 37.946
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 15 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 16
+    name: record-16
+    enabled: false
+    score: 98.952
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 16 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 17
+    name: record-17
+    enabled: true
+    score: 64.000
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 17 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 18
+    name: record-18
+    enabled: false
+    score: 55.695
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 18 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 19
+    name: record-19
+    enabled: true
+    score: 68.461
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 19 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 20
+    name: record-20
+    enabled: false
+    score: 84.285
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 20 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 21
+    name: record-21
+    enabled: true
+    score: 77.600
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 21 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 22
+    name: record-22
+    enabled: false
+    score: 22.905
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 22 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 23
+    name: record-23
+    enabled: true
+    score: 3.210
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 23 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 24
+    name: record-24
+    enabled: false
+    score: 31.545
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 24 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 25
+    name: record-25
+    enabled: true
+    score: 26.774
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 25 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 26
+    name: record-26
+    enabled: false
+    score: 21.098
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 26 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 27
+    name: record-27
+    enabled: true
+    score: 94.291
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 27 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 28
+    name: record-28
+    enabled: false
+    score: 87.637
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 28 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 29
+    name: record-29
+    enabled: true
+    score: 31.468
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 29 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 30
+    name: record-30
+    enabled: false
+    score: 65.544
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 30 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 31
+    name: record-31
+    enabled: true
+    score: 39.563
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 31 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 32
+    name: record-32
+    enabled: false
+    score: 91.455
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 32 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 33
+    name: record-33
+    enabled: true
+    score: 45.885
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 33 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 34
+    name: record-34
+    enabled: false
+    score: 26.488
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 34 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 35
+    name: record-35
+    enabled: true
+    score: 24.663
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 35 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 36
+    name: record-36
+    enabled: false
+    score: 56.137
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 36 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 37
+    name: record-37
+    enabled: true
+    score: 26.274
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 37 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 38
+    name: record-38
+    enabled: false
+    score: 58.459
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 38 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 39
+    name: record-39
+    enabled: true
+    score: 89.782
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 39 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 40
+    name: record-40
+    enabled: false
+    score: 39.940
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 40 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 41
+    name: record-41
+    enabled: true
+    score: 21.932
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 41 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 42
+    name: record-42
+    enabled: false
+    score: 99.754
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 42 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 43
+    name: record-43
+    enabled: true
+    score: 50.953
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 43 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 44
+    name: record-44
+    enabled: false
+    score: 9.091
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 44 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 45
+    name: record-45
+    enabled: true
+    score: 4.712
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 45 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 46
+    name: record-46
+    enabled: false
+    score: 10.965
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 46 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 47
+    name: record-47
+    enabled: true
+    score: 62.745
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 47 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 48
+    name: record-48
+    enabled: false
+    score: 79.208
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 48 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 49
+    name: record-49
+    enabled: true
+    score: 42.216
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 49 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 50
+    name: record-50
+    enabled: false
+    score: 6.353
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 50 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 51
+    name: record-51
+    enabled: true
+    score: 38.162
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 51 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 52
+    name: record-52
+    enabled: false
+    score: 99.612
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 52 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 53
+    name: record-53
+    enabled: true
+    score: 52.911
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 53 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 54
+    name: record-54
+    enabled: false
+    score: 97.108
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 54 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 55
+    name: record-55
+    enabled: true
+    score: 86.078
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 55 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 56
+    name: record-56
+    enabled: false
+    score: 1.148
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 56 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 57
+    name: record-57
+    enabled: true
+    score: 72.072
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 57 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 58
+    name: record-58
+    enabled: false
+    score: 68.171
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 58 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 59
+    name: record-59
+    enabled: true
+    score: 53.697
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 59 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 60
+    name: record-60
+    enabled: false
+    score: 26.683
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 60 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 61
+    name: record-61
+    enabled: true
+    score: 64.096
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 61 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 62
+    name: record-62
+    enabled: false
+    score: 11.155
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 62 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 63
+    name: record-63
+    enabled: true
+    score: 43.477
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 63 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 64
+    name: record-64
+    enabled: false
+    score: 45.372
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 64 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 65
+    name: record-65
+    enabled: true
+    score: 95.382
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 65 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 66
+    name: record-66
+    enabled: false
+    score: 87.585
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 66 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 67
+    name: record-67
+    enabled: true
+    score: 26.339
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 67 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 68
+    name: record-68
+    enabled: false
+    score: 50.059
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 68 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 69
+    name: record-69
+    enabled: true
+    score: 17.865
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 69 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 70
+    name: record-70
+    enabled: false
+    score: 91.263
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 70 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 71
+    name: record-71
+    enabled: true
+    score: 87.052
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 71 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 72
+    name: record-72
+    enabled: false
+    score: 29.844
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 72 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 73
+    name: record-73
+    enabled: true
+    score: 63.895
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 73 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 74
+    name: record-74
+    enabled: false
+    score: 60.897
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 74 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 75
+    name: record-75
+    enabled: true
+    score: 15.284
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 75 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 76
+    name: record-76
+    enabled: false
+    score: 76.251
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 76 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 77
+    name: record-77
+    enabled: true
+    score: 53.938
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 77 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 78
+    name: record-78
+    enabled: false
+    score: 77.863
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 78 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 79
+    name: record-79
+    enabled: true
+    score: 53.035
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 79 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 80
+    name: record-80
+    enabled: false
+    score: 0.057
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 80 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 81
+    name: record-81
+    enabled: true
+    score: 32.416
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 81 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 82
+    name: record-82
+    enabled: false
+    score: 1.948
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 82 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 83
+    name: record-83
+    enabled: true
+    score: 92.910
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 83 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 84
+    name: record-84
+    enabled: false
+    score: 87.872
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 84 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 85
+    name: record-85
+    enabled: true
+    score: 83.167
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 85 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 86
+    name: record-86
+    enabled: false
+    score: 30.751
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 86 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 87
+    name: record-87
+    enabled: true
+    score: 5.793
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 87 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 88
+    name: record-88
+    enabled: false
+    score: 87.801
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 88 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 89
+    name: record-89
+    enabled: true
+    score: 94.695
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 89 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 90
+    name: record-90
+    enabled: false
+    score: 8.565
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 90 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 91
+    name: record-91
+    enabled: true
+    score: 48.599
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 91 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 92
+    name: record-92
+    enabled: false
+    score: 6.921
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 92 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 93
+    name: record-93
+    enabled: true
+    score: 76.060
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 93 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 94
+    name: record-94
+    enabled: false
+    score: 76.583
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 94 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 95
+    name: record-95
+    enabled: true
+    score: 12.839
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 95 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 96
+    name: record-96
+    enabled: false
+    score: 47.528
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 96 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 97
+    name: record-97
+    enabled: true
+    score: 54.980
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 97 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 98
+    name: record-98
+    enabled: false
+    score: 26.506
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 98 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 99
+    name: record-99
+    enabled: true
+    score: 87.243
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 99 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 100
+    name: record-100
+    enabled: false
+    score: 42.314
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 100 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 101
+    name: record-101
+    enabled: true
+    score: 21.180
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 101 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 102
+    name: record-102
+    enabled: false
+    score: 53.930
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 102 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 103
+    name: record-103
+    enabled: true
+    score: 72.993
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 103 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 104
+    name: record-104
+    enabled: false
+    score: 20.115
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 104 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 105
+    name: record-105
+    enabled: true
+    score: 31.172
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 105 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 106
+    name: record-106
+    enabled: false
+    score: 99.515
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 106 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 107
+    name: record-107
+    enabled: true
+    score: 64.988
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 107 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 108
+    name: record-108
+    enabled: false
+    score: 43.810
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 108 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 109
+    name: record-109
+    enabled: true
+    score: 51.758
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 109 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 110
+    name: record-110
+    enabled: false
+    score: 12.100
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 110 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 111
+    name: record-111
+    enabled: true
+    score: 22.470
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 111 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 112
+    name: record-112
+    enabled: false
+    score: 33.809
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 112 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 113
+    name: record-113
+    enabled: true
+    score: 58.831
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 113 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 114
+    name: record-114
+    enabled: false
+    score: 23.011
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 114 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 115
+    name: record-115
+    enabled: true
+    score: 22.022
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 115 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 116
+    name: record-116
+    enabled: false
+    score: 7.099
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 116 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 117
+    name: record-117
+    enabled: true
+    score: 63.110
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 117 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 118
+    name: record-118
+    enabled: false
+    score: 22.894
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 118 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 119
+    name: record-119
+    enabled: true
+    score: 90.542
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 119 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 120
+    name: record-120
+    enabled: false
+    score: 85.964
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 120 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 121
+    name: record-121
+    enabled: true
+    score: 7.086
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 121 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 122
+    name: record-122
+    enabled: false
+    score: 23.800
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 122 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 123
+    name: record-123
+    enabled: true
+    score: 66.898
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 123 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 124
+    name: record-124
+    enabled: false
+    score: 21.424
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 124 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 125
+    name: record-125
+    enabled: true
+    score: 13.231
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 125 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 126
+    name: record-126
+    enabled: false
+    score: 93.551
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 126 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 127
+    name: record-127
+    enabled: true
+    score: 57.104
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 127 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 128
+    name: record-128
+    enabled: false
+    score: 47.267
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 128 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 129
+    name: record-129
+    enabled: true
+    score: 78.462
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 129 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 130
+    name: record-130
+    enabled: false
+    score: 80.750
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 130 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 131
+    name: record-131
+    enabled: true
+    score: 19.041
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 131 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 132
+    name: record-132
+    enabled: false
+    score: 9.693
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 132 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 133
+    name: record-133
+    enabled: true
+    score: 43.105
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 133 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 134
+    name: record-134
+    enabled: false
+    score: 42.358
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 134 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 135
+    name: record-135
+    enabled: true
+    score: 46.702
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 135 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 136
+    name: record-136
+    enabled: false
+    score: 72.908
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 136 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 137
+    name: record-137
+    enabled: true
+    score: 67.336
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 137 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 138
+    name: record-138
+    enabled: false
+    score: 98.417
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 138 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 139
+    name: record-139
+    enabled: true
+    score: 9.842
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 139 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 140
+    name: record-140
+    enabled: false
+    score: 40.262
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 140 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 141
+    name: record-141
+    enabled: true
+    score: 33.930
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 141 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 142
+    name: record-142
+    enabled: false
+    score: 86.167
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 142 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 143
+    name: record-143
+    enabled: true
+    score: 24.866
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 143 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 144
+    name: record-144
+    enabled: false
+    score: 19.021
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 144 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 145
+    name: record-145
+    enabled: true
+    score: 44.861
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 145 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 146
+    name: record-146
+    enabled: false
+    score: 42.188
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 146 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 147
+    name: record-147
+    enabled: true
+    score: 27.855
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 147 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 148
+    name: record-148
+    enabled: false
+    score: 24.981
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 148 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 149
+    name: record-149
+    enabled: true
+    score: 92.327
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 149 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 150
+    name: record-150
+    enabled: false
+    score: 44.313
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 150 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 151
+    name: record-151
+    enabled: true
+    score: 86.135
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 151 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 152
+    name: record-152
+    enabled: false
+    score: 55.033
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 152 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 153
+    name: record-153
+    enabled: true
+    score: 5.059
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 153 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 154
+    name: record-154
+    enabled: false
+    score: 99.928
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 154 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 155
+    name: record-155
+    enabled: true
+    score: 83.603
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 155 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 156
+    name: record-156
+    enabled: false
+    score: 96.900
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 156 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 157
+    name: record-157
+    enabled: true
+    score: 92.637
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 157 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 158
+    name: record-158
+    enabled: false
+    score: 84.870
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 158 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 159
+    name: record-159
+    enabled: true
+    score: 16.631
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 159 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 160
+    name: record-160
+    enabled: false
+    score: 48.564
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 160 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 161
+    name: record-161
+    enabled: true
+    score: 21.375
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 161 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 162
+    name: record-162
+    enabled: false
+    score: 40.104
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 162 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 163
+    name: record-163
+    enabled: true
+    score: 5.864
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 163 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 164
+    name: record-164
+    enabled: false
+    score: 37.897
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 164 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 165
+    name: record-165
+    enabled: true
+    score: 98.531
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 165 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 166
+    name: record-166
+    enabled: false
+    score: 26.520
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 166 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 167
+    name: record-167
+    enabled: true
+    score: 78.407
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 167 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 168
+    name: record-168
+    enabled: false
+    score: 45.501
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 168 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 169
+    name: record-169
+    enabled: true
+    score: 42.301
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 169 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 170
+    name: record-170
+    enabled: false
+    score: 95.732
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 170 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 171
+    name: record-171
+    enabled: true
+    score: 99.542
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 171 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 172
+    name: record-172
+    enabled: false
+    score: 55.577
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 172 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 173
+    name: record-173
+    enabled: true
+    score: 71.841
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 173 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 174
+    name: record-174
+    enabled: false
+    score: 15.480
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 174 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 175
+    name: record-175
+    enabled: true
+    score: 29.671
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 175 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 176
+    name: record-176
+    enabled: false
+    score: 96.871
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 176 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 177
+    name: record-177
+    enabled: true
+    score: 57.918
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 177 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 178
+    name: record-178
+    enabled: false
+    score: 54.220
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 178 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 179
+    name: record-179
+    enabled: true
+    score: 74.798
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 179 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 180
+    name: record-180
+    enabled: false
+    score: 5.717
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 180 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 181
+    name: record-181
+    enabled: true
+    score: 58.418
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 181 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 182
+    name: record-182
+    enabled: false
+    score: 50.285
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 182 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 183
+    name: record-183
+    enabled: true
+    score: 85.272
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 183 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 184
+    name: record-184
+    enabled: false
+    score: 15.743
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 184 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 185
+    name: record-185
+    enabled: true
+    score: 96.078
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 185 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 186
+    name: record-186
+    enabled: false
+    score: 8.011
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 186 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 187
+    name: record-187
+    enabled: true
+    score: 18.582
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 187 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 188
+    name: record-188
+    enabled: false
+    score: 59.504
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 188 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 189
+    name: record-189
+    enabled: true
+    score: 67.521
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 189 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 190
+    name: record-190
+    enabled: false
+    score: 23.520
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 190 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 191
+    name: record-191
+    enabled: true
+    score: 11.989
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 191 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 192
+    name: record-192
+    enabled: false
+    score: 89.029
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 192 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 193
+    name: record-193
+    enabled: true
+    score: 24.622
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 193 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 194
+    name: record-194
+    enabled: false
+    score: 59.452
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 194 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 195
+    name: record-195
+    enabled: true
+    score: 61.938
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 195 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 196
+    name: record-196
+    enabled: false
+    score: 41.922
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 196 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 197
+    name: record-197
+    enabled: true
+    score: 58.367
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 197 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 198
+    name: record-198
+    enabled: false
+    score: 52.278
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 198 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 199
+    name: record-199
+    enabled: true
+    score: 93.471
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 199 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 200
+    name: record-200
+    enabled: false
+    score: 20.426
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 200 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 201
+    name: record-201
+    enabled: true
+    score: 71.619
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 201 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 202
+    name: record-202
+    enabled: false
+    score: 23.869
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 202 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 203
+    name: record-203
+    enabled: true
+    score: 39.579
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 203 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 204
+    name: record-204
+    enabled: false
+    score: 67.169
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 204 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 205
+    name: record-205
+    enabled: true
+    score: 30.000
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 205 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 206
+    name: record-206
+    enabled: false
+    score: 31.618
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 206 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 207
+    name: record-207
+    enabled: true
+    score: 75.186
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 207 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 208
+    name: record-208
+    enabled: false
+    score: 7.254
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 208 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 209
+    name: record-209
+    enabled: true
+    score: 45.829
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 209 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 210
+    name: record-210
+    enabled: false
+    score: 99.845
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 210 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 211
+    name: record-211
+    enabled: true
+    score: 99.610
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 211 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 212
+    name: record-212
+    enabled: false
+    score: 7.326
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 212 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 213
+    name: record-213
+    enabled: true
+    score: 21.315
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 213 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 214
+    name: record-214
+    enabled: false
+    score: 26.520
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 214 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 215
+    name: record-215
+    enabled: true
+    score: 93.326
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 215 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 216
+    name: record-216
+    enabled: false
+    score: 88.086
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 216 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 217
+    name: record-217
+    enabled: true
+    score: 87.927
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 217 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 218
+    name: record-218
+    enabled: false
+    score: 36.953
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 218 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 219
+    name: record-219
+    enabled: true
+    score: 15.775
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 219 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 220
+    name: record-220
+    enabled: false
+    score: 83.374
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 220 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 221
+    name: record-221
+    enabled: true
+    score: 70.354
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 221 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 222
+    name: record-222
+    enabled: false
+    score: 61.168
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 222 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 223
+    name: record-223
+    enabled: true
+    score: 98.723
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 223 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 224
+    name: record-224
+    enabled: false
+    score: 65.398
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 224 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 225
+    name: record-225
+    enabled: true
+    score: 0.782
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 225 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 226
+    name: record-226
+    enabled: false
+    score: 81.710
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 226 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 227
+    name: record-227
+    enabled: true
+    score: 29.938
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 227 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 228
+    name: record-228
+    enabled: false
+    score: 66.339
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 228 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 229
+    name: record-229
+    enabled: true
+    score: 93.893
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 229 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 230
+    name: record-230
+    enabled: false
+    score: 13.429
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 230 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 231
+    name: record-231
+    enabled: true
+    score: 11.543
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 231 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 232
+    name: record-232
+    enabled: false
+    score: 10.704
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 232 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 233
+    name: record-233
+    enabled: true
+    score: 55.322
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 233 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 234
+    name: record-234
+    enabled: false
+    score: 27.235
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 234 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 235
+    name: record-235
+    enabled: true
+    score: 60.483
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 235 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 236
+    name: record-236
+    enabled: false
+    score: 71.761
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 236 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 237
+    name: record-237
+    enabled: true
+    score: 20.360
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 237 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 238
+    name: record-238
+    enabled: false
+    score: 63.424
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 238 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 239
+    name: record-239
+    enabled: true
+    score: 26.398
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 239 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 240
+    name: record-240
+    enabled: false
+    score: 48.853
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 240 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 241
+    name: record-241
+    enabled: true
+    score: 90.534
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 241 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 242
+    name: record-242
+    enabled: false
+    score: 84.610
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 242 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 243
+    name: record-243
+    enabled: true
+    score: 9.230
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 243 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 244
+    name: record-244
+    enabled: false
+    score: 42.358
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 244 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 245
+    name: record-245
+    enabled: true
+    score: 27.668
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 245 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 246
+    name: record-246
+    enabled: false
+    score: 0.355
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 246 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 247
+    name: record-247
+    enabled: true
+    score: 77.112
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 247 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 248
+    name: record-248
+    enabled: false
+    score: 63.711
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 248 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 249
+    name: record-249
+    enabled: true
+    score: 26.196
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 249 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 250
+    name: record-250
+    enabled: false
+    score: 74.123
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 250 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 251
+    name: record-251
+    enabled: true
+    score: 55.168
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 251 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 252
+    name: record-252
+    enabled: false
+    score: 42.769
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 252 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 253
+    name: record-253
+    enabled: true
+    score: 0.967
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 253 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 254
+    name: record-254
+    enabled: false
+    score: 7.524
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 254 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 255
+    name: record-255
+    enabled: true
+    score: 88.311
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 255 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 256
+    name: record-256
+    enabled: false
+    score: 90.393
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 256 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 257
+    name: record-257
+    enabled: true
+    score: 54.559
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 257 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 258
+    name: record-258
+    enabled: false
+    score: 83.460
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 258 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 259
+    name: record-259
+    enabled: true
+    score: 58.251
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 259 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 260
+    name: record-260
+    enabled: false
+    score: 14.809
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 260 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 261
+    name: record-261
+    enabled: true
+    score: 12.745
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 261 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 262
+    name: record-262
+    enabled: false
+    score: 30.826
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 262 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 263
+    name: record-263
+    enabled: true
+    score: 89.898
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 263 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 264
+    name: record-264
+    enabled: false
+    score: 79.612
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 264 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 265
+    name: record-265
+    enabled: true
+    score: 86.070
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 265 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 266
+    name: record-266
+    enabled: false
+    score: 89.892
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 266 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 267
+    name: record-267
+    enabled: true
+    score: 21.008
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 267 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 268
+    name: record-268
+    enabled: false
+    score: 24.953
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 268 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 269
+    name: record-269
+    enabled: true
+    score: 10.279
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 269 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 270
+    name: record-270
+    enabled: false
+    score: 78.012
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 270 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 271
+    name: record-271
+    enabled: true
+    score: 88.413
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 271 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 272
+    name: record-272
+    enabled: false
+    score: 40.638
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 272 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 273
+    name: record-273
+    enabled: true
+    score: 62.066
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 273 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 274
+    name: record-274
+    enabled: false
+    score: 15.455
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 274 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 275
+    name: record-275
+    enabled: true
+    score: 92.988
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 275 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 276
+    name: record-276
+    enabled: false
+    score: 86.461
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 276 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 277
+    name: record-277
+    enabled: true
+    score: 97.621
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 277 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 278
+    name: record-278
+    enabled: false
+    score: 81.077
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 278 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 279
+    name: record-279
+    enabled: true
+    score: 88.142
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 279 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 280
+    name: record-280
+    enabled: false
+    score: 2.479
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 280 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 281
+    name: record-281
+    enabled: true
+    score: 73.656
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 281 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 282
+    name: record-282
+    enabled: false
+    score: 33.219
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 282 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 283
+    name: record-283
+    enabled: true
+    score: 93.082
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 283 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 284
+    name: record-284
+    enabled: false
+    score: 80.224
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 284 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 285
+    name: record-285
+    enabled: true
+    score: 86.406
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 285 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 286
+    name: record-286
+    enabled: false
+    score: 81.075
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 286 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 287
+    name: record-287
+    enabled: true
+    score: 26.681
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 287 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 288
+    name: record-288
+    enabled: false
+    score: 78.737
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 288 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 289
+    name: record-289
+    enabled: true
+    score: 10.810
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 289 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 290
+    name: record-290
+    enabled: false
+    score: 87.217
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 290 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 291
+    name: record-291
+    enabled: true
+    score: 85.859
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 291 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 292
+    name: record-292
+    enabled: false
+    score: 22.243
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 292 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 293
+    name: record-293
+    enabled: true
+    score: 81.659
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 293 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 294
+    name: record-294
+    enabled: false
+    score: 46.030
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 294 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 295
+    name: record-295
+    enabled: true
+    score: 30.519
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 295 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 296
+    name: record-296
+    enabled: false
+    score: 79.535
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 296 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 297
+    name: record-297
+    enabled: true
+    score: 22.760
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 297 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 298
+    name: record-298
+    enabled: false
+    score: 2.366
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 298 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 299
+    name: record-299
+    enabled: true
+    score: 19.313
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 299 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 300
+    name: record-300
+    enabled: false
+    score: 32.826
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 300 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 301
+    name: record-301
+    enabled: true
+    score: 86.435
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 301 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 302
+    name: record-302
+    enabled: false
+    score: 96.689
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 302 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 303
+    name: record-303
+    enabled: true
+    score: 27.912
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 303 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 304
+    name: record-304
+    enabled: false
+    score: 64.148
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 304 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 305
+    name: record-305
+    enabled: true
+    score: 39.968
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 305 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 306
+    name: record-306
+    enabled: false
+    score: 98.115
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 306 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 307
+    name: record-307
+    enabled: true
+    score: 53.622
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 307 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 308
+    name: record-308
+    enabled: false
+    score: 93.924
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 308 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 309
+    name: record-309
+    enabled: true
+    score: 11.534
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 309 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 310
+    name: record-310
+    enabled: false
+    score: 97.040
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 310 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 311
+    name: record-311
+    enabled: true
+    score: 17.857
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 311 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 312
+    name: record-312
+    enabled: false
+    score: 96.253
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 312 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 313
+    name: record-313
+    enabled: true
+    score: 26.547
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 313 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 314
+    name: record-314
+    enabled: false
+    score: 10.840
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 314 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 315
+    name: record-315
+    enabled: true
+    score: 43.456
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 315 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 316
+    name: record-316
+    enabled: false
+    score: 72.855
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 316 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 317
+    name: record-317
+    enabled: true
+    score: 31.368
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 317 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 318
+    name: record-318
+    enabled: false
+    score: 60.621
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 318 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 319
+    name: record-319
+    enabled: true
+    score: 51.142
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 319 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 320
+    name: record-320
+    enabled: false
+    score: 38.520
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 320 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 321
+    name: record-321
+    enabled: true
+    score: 57.659
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 321 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 322
+    name: record-322
+    enabled: false
+    score: 25.472
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 322 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 323
+    name: record-323
+    enabled: true
+    score: 70.879
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 323 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 324
+    name: record-324
+    enabled: false
+    score: 0.169
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 324 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 325
+    name: record-325
+    enabled: true
+    score: 92.558
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 325 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 326
+    name: record-326
+    enabled: false
+    score: 53.845
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 326 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 327
+    name: record-327
+    enabled: true
+    score: 71.943
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 327 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 328
+    name: record-328
+    enabled: false
+    score: 74.195
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 328 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 329
+    name: record-329
+    enabled: true
+    score: 67.063
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 329 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 330
+    name: record-330
+    enabled: false
+    score: 36.422
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 330 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 331
+    name: record-331
+    enabled: true
+    score: 6.997
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 331 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 332
+    name: record-332
+    enabled: false
+    score: 66.424
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 332 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 333
+    name: record-333
+    enabled: true
+    score: 33.020
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 333 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 334
+    name: record-334
+    enabled: false
+    score: 31.392
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 334 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 335
+    name: record-335
+    enabled: true
+    score: 84.802
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 335 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 336
+    name: record-336
+    enabled: false
+    score: 71.975
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 336 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 337
+    name: record-337
+    enabled: true
+    score: 30.032
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 337 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 338
+    name: record-338
+    enabled: false
+    score: 30.928
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 338 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 339
+    name: record-339
+    enabled: true
+    score: 40.839
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 339 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 340
+    name: record-340
+    enabled: false
+    score: 40.240
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 340 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 341
+    name: record-341
+    enabled: true
+    score: 29.566
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 341 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 342
+    name: record-342
+    enabled: false
+    score: 12.729
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 342 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 343
+    name: record-343
+    enabled: true
+    score: 42.045
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 343 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 344
+    name: record-344
+    enabled: false
+    score: 94.036
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 344 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 345
+    name: record-345
+    enabled: true
+    score: 67.732
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 345 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 346
+    name: record-346
+    enabled: false
+    score: 90.281
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 346 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 347
+    name: record-347
+    enabled: true
+    score: 61.551
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 347 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 348
+    name: record-348
+    enabled: false
+    score: 30.095
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 348 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 349
+    name: record-349
+    enabled: true
+    score: 54.794
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 349 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 350
+    name: record-350
+    enabled: false
+    score: 0.041
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 350 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 351
+    name: record-351
+    enabled: true
+    score: 28.691
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 351 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 352
+    name: record-352
+    enabled: false
+    score: 42.989
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 352 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 353
+    name: record-353
+    enabled: true
+    score: 57.998
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 353 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 354
+    name: record-354
+    enabled: false
+    score: 65.471
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 354 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 355
+    name: record-355
+    enabled: true
+    score: 46.499
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 355 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 356
+    name: record-356
+    enabled: false
+    score: 44.216
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 356 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 357
+    name: record-357
+    enabled: true
+    score: 21.370
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 357 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 358
+    name: record-358
+    enabled: false
+    score: 47.319
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 358 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 359
+    name: record-359
+    enabled: true
+    score: 90.118
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 359 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 360
+    name: record-360
+    enabled: false
+    score: 79.602
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 360 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 361
+    name: record-361
+    enabled: true
+    score: 16.969
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 361 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 362
+    name: record-362
+    enabled: false
+    score: 8.480
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 362 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 363
+    name: record-363
+    enabled: true
+    score: 51.545
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 363 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 364
+    name: record-364
+    enabled: false
+    score: 63.294
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 364 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 365
+    name: record-365
+    enabled: true
+    score: 33.519
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 365 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 366
+    name: record-366
+    enabled: false
+    score: 81.842
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 366 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 367
+    name: record-367
+    enabled: true
+    score: 75.114
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 367 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 368
+    name: record-368
+    enabled: false
+    score: 67.280
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 368 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 369
+    name: record-369
+    enabled: true
+    score: 22.464
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 369 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 370
+    name: record-370
+    enabled: false
+    score: 19.913
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 370 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 371
+    name: record-371
+    enabled: true
+    score: 2.443
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 371 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 372
+    name: record-372
+    enabled: false
+    score: 24.484
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 372 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 373
+    name: record-373
+    enabled: true
+    score: 47.514
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 373 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 374
+    name: record-374
+    enabled: false
+    score: 84.974
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 374 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 375
+    name: record-375
+    enabled: true
+    score: 7.283
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 375 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 376
+    name: record-376
+    enabled: false
+    score: 41.444
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 376 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 377
+    name: record-377
+    enabled: true
+    score: 62.977
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 377 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 378
+    name: record-378
+    enabled: false
+    score: 19.444
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 378 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 379
+    name: record-379
+    enabled: true
+    score: 69.635
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 379 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 380
+    name: record-380
+    enabled: false
+    score: 49.438
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 380 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 381
+    name: record-381
+    enabled: true
+    score: 24.398
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 381 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 382
+    name: record-382
+    enabled: false
+    score: 65.606
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 382 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 383
+    name: record-383
+    enabled: true
+    score: 0.554
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 383 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 384
+    name: record-384
+    enabled: false
+    score: 75.096
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 384 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 385
+    name: record-385
+    enabled: true
+    score: 77.005
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 385 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 386
+    name: record-386
+    enabled: false
+    score: 10.659
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 386 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
+  - id: 387
+    name: record-387
+    enabled: true
+    score: 42.515
+    tags: [alpha, beta-2, 'gamma delta']
+    description: A moderately sized description string for record number 387 spanning some text
+    endpoint: http://svc-2.internal:9090/api/v1/items
+  - id: 388
+    name: record-388
+    enabled: false
+    score: 17.589
+    tags: [alpha, beta-3, 'gamma delta']
+    description: A moderately sized description string for record number 388 spanning some text
+    endpoint: http://svc-3.internal:9090/api/v1/items
+  - id: 389
+    name: record-389
+    enabled: true
+    score: 95.797
+    tags: [alpha, beta-4, 'gamma delta']
+    description: A moderately sized description string for record number 389 spanning some text
+    endpoint: http://svc-4.internal:9090/api/v1/items
+  - id: 390
+    name: record-390
+    enabled: false
+    score: 51.796
+    tags: [alpha, beta-5, 'gamma delta']
+    description: A moderately sized description string for record number 390 spanning some text
+    endpoint: http://svc-5.internal:9090/api/v1/items
+  - id: 391
+    name: record-391
+    enabled: true
+    score: 5.022
+    tags: [alpha, beta-6, 'gamma delta']
+    description: A moderately sized description string for record number 391 spanning some text
+    endpoint: http://svc-6.internal:9090/api/v1/items
+  - id: 392
+    name: record-392
+    enabled: false
+    score: 24.920
+    tags: [alpha, beta-0, 'gamma delta']
+    description: A moderately sized description string for record number 392 spanning some text
+    endpoint: http://svc-0.internal:9090/api/v1/items
+  - id: 393
+    name: record-393
+    enabled: true
+    score: 84.834
+    tags: [alpha, beta-1, 'gamma delta']
+    description: A moderately sized description string for record number 393 spanning some text
+    endpoint: http://svc-1.internal:9090/api/v1/items
