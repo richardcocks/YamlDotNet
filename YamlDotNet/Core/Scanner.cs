@@ -24,7 +24,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
-using YamlDotNet.Core.ObjectPool;
 using YamlDotNet.Core.Tokens;
 
 namespace YamlDotNet.Core
@@ -79,6 +78,50 @@ namespace YamlDotNet.Core
         private Anchor? previousAnchor;
         private readonly int maxKeySize;
 
+        // The scanner is single-threaded, so StringBuilder instances can be cached per
+        // instance instead of renting from the shared (concurrent) StringBuilderPool.
+        // At most 4 builders are in use at any time (ScanPlainScalar / ScanFlowScalar).
+        private readonly StringBuilder?[] builderCache = new StringBuilder?[8];
+        private int builderCacheCount;
+
+        private RentedBuilder RentBuilder()
+        {
+            StringBuilder builder;
+            if (builderCacheCount > 0)
+            {
+                builder = builderCache[--builderCacheCount]!;
+                builderCache[builderCacheCount] = null;
+            }
+            else
+            {
+                builder = new StringBuilder(64);
+            }
+            return new RentedBuilder(this, builder);
+        }
+
+        private void ReturnBuilder(StringBuilder builder)
+        {
+            if (builder.Capacity <= 4096 && builderCacheCount < builderCache.Length)
+            {
+                builder.Clear();
+                builderCache[builderCacheCount++] = builder;
+            }
+        }
+
+        private readonly struct RentedBuilder : IDisposable
+        {
+            private readonly Scanner scanner;
+            public readonly StringBuilder Builder;
+
+            public RentedBuilder(Scanner scanner, StringBuilder builder)
+            {
+                this.scanner = scanner;
+                Builder = builder;
+            }
+
+            public void Dispose() => scanner.ReturnBuilder(Builder);
+        }
+
         private bool IsDocumentStart() =>
             !analyzer.EndOfInput &&
             cursor.LineOffset == 0 &&
@@ -96,6 +139,22 @@ namespace YamlDotNet.Core
             analyzer.IsWhiteBreakOrZero(3);
 
         private bool IsDocumentIndicator() => IsDocumentStart() || IsDocumentEnd();
+
+        // Character classification working on an already-peeked character. The hot scanning
+        // loops peek each character once and classify it with these helpers instead of
+        // peeking the buffer repeatedly through the analyzer.
+        private static bool IsWhiteChar(char c) => c is ' ' or '\t';
+
+        private static bool IsBreakChar(char c) => c is '\r' or '\n' or '\x85' or '\u2028' or '\u2029';
+
+        private static bool IsBreakOrZeroChar(char c) => c == '\0' || IsBreakChar(c);
+
+        private static bool IsWhiteBreakOrZeroChar(char c) => c is ' ' or '\t' or '\0' or '\r' or '\n' or '\x85' or '\u2028' or '\u2029';
+
+        private static bool IsPlainScalarIndicatorChar(char c) =>
+            c is '-' or '?' or ':' or ',' or '[' or ']' or '{' or '}'
+              or '#' or '&' or '*' or '!' or '|' or '>' or '\'' or '"'
+              or '%' or '@' or '`';
 
         public bool SkipComments
         {
@@ -327,9 +386,15 @@ namespace YamlDotNet.Core
                 FetchStreamEnd();
             }
 
+            // Peek the current and next character once; the checks below classify
+            // these values instead of peeking the buffer repeatedly.
+
+            var c = analyzer.Buffer.Peek(0);
+            var c1 = analyzer.Buffer.Peek(1);
+
             // Is it a directive?
 
-            if (cursor.LineOffset == 0 && analyzer.Check('%'))
+            if (cursor.LineOffset == 0 && c == '%')
             {
                 FetchDirective();
                 return;
@@ -355,7 +420,7 @@ namespace YamlDotNet.Core
 
             // Is it the flow sequence start indicator?
 
-            if (analyzer.Check('['))
+            if (c == '[')
             {
                 FetchFlowCollectionStart(true);
                 return;
@@ -363,7 +428,7 @@ namespace YamlDotNet.Core
 
             // Is it the flow mapping start indicator?
 
-            if (analyzer.Check('{'))
+            if (c == '{')
             {
                 FetchFlowCollectionStart(false);
                 return;
@@ -371,7 +436,7 @@ namespace YamlDotNet.Core
 
             // Is it the flow sequence end indicator?
 
-            if (analyzer.Check(']'))
+            if (c == ']')
             {
                 FetchFlowCollectionEnd(true);
                 return;
@@ -379,7 +444,7 @@ namespace YamlDotNet.Core
 
             // Is it the flow mapping end indicator?
 
-            if (analyzer.Check('}'))
+            if (c == '}')
             {
                 FetchFlowCollectionEnd(false);
                 return;
@@ -387,7 +452,7 @@ namespace YamlDotNet.Core
 
             // Is it the flow entry indicator?
 
-            if (analyzer.Check(','))
+            if (c == ',')
             {
                 FetchFlowEntry();
                 return;
@@ -395,14 +460,14 @@ namespace YamlDotNet.Core
 
             // Is it the block entry indicator?
 
-            if (analyzer.Check('-'))
+            if (c == '-')
             {
-                if (analyzer.IsWhiteBreakOrZero(1))
+                if (IsWhiteBreakOrZeroChar(c1))
                 {
                     FetchBlockEntry();
                     return;
                 }
-                else if (flowLevel > 0 && analyzer.Check(",[]{}", 1))
+                else if (flowLevel > 0 && c1 is ',' or '[' or ']' or '{' or '}')
                 {
                     tokens.Enqueue(new Error("Invalid key indicator format.", cursor.Mark(), cursor.Mark()));
                 }
@@ -410,10 +475,10 @@ namespace YamlDotNet.Core
 
             // Is it the key indicator?
 
-            if (analyzer.Check('?') &&
-                (flowLevel > 0 || analyzer.IsWhiteBreakOrZero(1)))
+            if (c == '?' &&
+                (flowLevel > 0 || IsWhiteBreakOrZeroChar(c1)))
             {
-                if (analyzer.IsWhiteBreakOrZero(1))
+                if (IsWhiteBreakOrZeroChar(c1))
                 {
                     FetchKey();
                     return;
@@ -421,12 +486,12 @@ namespace YamlDotNet.Core
             }
 
             // Is it the value indicator?
-            if (analyzer.Check(':') &&
-                (flowLevel > 0 || analyzer.IsWhiteBreakOrZero(1)) &&
+            if (c == ':' &&
+                (flowLevel > 0 || IsWhiteBreakOrZeroChar(c1)) &&
                 !(simpleKeyAllowed && flowLevel > 0) &&
-                !(flowScalarFetched && analyzer.Check(':', 1)))
+                !(flowScalarFetched && c1 == ':'))
             {
-                if (analyzer.IsWhiteBreakOrZero(1) || analyzer.Check(',', 1) || flowScalarFetched || flowCollectionFetched || startFlowCollectionFetched)
+                if (IsWhiteBreakOrZeroChar(c1) || c1 == ',' || flowScalarFetched || flowCollectionFetched || startFlowCollectionFetched)
                 {
                     FetchValue();
                     return;
@@ -435,7 +500,7 @@ namespace YamlDotNet.Core
 
             // Is it an alias?
 
-            if (analyzer.Check('*'))
+            if (c == '*')
             {
                 FetchAnchor(true);
                 return;
@@ -443,7 +508,7 @@ namespace YamlDotNet.Core
 
             // Is it an anchor?
 
-            if (analyzer.Check('&'))
+            if (c == '&')
             {
                 FetchAnchor(false);
                 return;
@@ -451,7 +516,7 @@ namespace YamlDotNet.Core
 
             // Is it a tag?
 
-            if (analyzer.Check('!'))
+            if (c == '!')
             {
                 FetchTag();
                 return;
@@ -459,7 +524,7 @@ namespace YamlDotNet.Core
 
             // Is it a literal scalar?
 
-            if (analyzer.Check('|') && flowLevel == 0)
+            if (c == '|' && flowLevel == 0)
             {
                 FetchBlockScalar(true);
                 return;
@@ -467,7 +532,7 @@ namespace YamlDotNet.Core
 
             // Is it a folded scalar?
 
-            if (analyzer.Check('>') && flowLevel == 0)
+            if (c == '>' && flowLevel == 0)
             {
                 FetchBlockScalar(false);
                 return;
@@ -475,7 +540,7 @@ namespace YamlDotNet.Core
 
             // Is it a single-quoted scalar?
 
-            if (analyzer.Check('\''))
+            if (c == '\'')
             {
                 FetchQuotedScalar(true);
                 return;
@@ -483,7 +548,7 @@ namespace YamlDotNet.Core
 
             // Is it a double-quoted scalar?
 
-            if (analyzer.Check('"'))
+            if (c == '"')
             {
                 FetchQuotedScalar(false);
                 return;
@@ -508,12 +573,12 @@ namespace YamlDotNet.Core
             // The last rule is more restrictive than the specification requires.
 
 
-            var isInvalidPlainScalarCharacter = analyzer.IsWhiteBreakOrZero() || analyzer.Check("-?:,[]{}#&*!|>'\"%@`");
+            var isInvalidPlainScalarCharacter = IsWhiteBreakOrZeroChar(c) || IsPlainScalarIndicatorChar(c);
 
             var isPlainScalar =
                 !isInvalidPlainScalarCharacter ||
-                (analyzer.Check('-') && !analyzer.IsWhite(1)) ||
-                (analyzer.Check("?:") && !analyzer.IsWhiteBreakOrZero(1)) ||
+                (c == '-' && !IsWhiteChar(c1)) ||
+                (c is '?' or ':' && !IsWhiteBreakOrZeroChar(c1)) ||
                 (simpleKeyAllowed && flowLevel > 0);
 
             if (isPlainScalar)
@@ -526,7 +591,7 @@ namespace YamlDotNet.Core
 
                 if (flowScalarFetched || flowCollectionFetched && !startFlowCollectionFetched)
                 {
-                    if (analyzer.Check(':'))
+                    if (c == ':')
                     {
                         Skip();
                     }
@@ -541,12 +606,12 @@ namespace YamlDotNet.Core
                 return;
             }
 
-            if (simpleKeyAllowed && indent >= cursor.LineOffset && analyzer.IsTab())
+            if (simpleKeyAllowed && indent >= cursor.LineOffset && c == '\t')
             {
                 throw new SyntaxErrorException("While scanning a mapping, found invalid tab as indentation.");
             }
 
-            if (analyzer.IsWhiteBreakOrZero())
+            if (IsWhiteBreakOrZeroChar(c))
             {
                 Skip();
                 return;
@@ -558,11 +623,6 @@ namespace YamlDotNet.Core
             var end = cursor.Mark();
 
             throw new SyntaxErrorException(start, end, "While scanning for the next token, found character that cannot start any token.");
-        }
-
-        private bool CheckWhiteSpace()
-        {
-            return analyzer.Check(' ') || ((flowLevel > 0 || !simpleKeyAllowed) && analyzer.Check('\t'));
         }
 
         private void Skip()
@@ -593,6 +653,7 @@ namespace YamlDotNet.Core
         {
             // Until the next token is not find.
 
+            var buffer = analyzer.Buffer;
             while (true)
             {
 
@@ -605,16 +666,22 @@ namespace YamlDotNet.Core
                 //  after '-', '?', or ':' (complex value).
 
 
-                while (CheckWhiteSpace())
+                var c = buffer.Peek(0);
+                if (c == ' ' || (c == '\t' && (flowLevel > 0 || !simpleKeyAllowed)))
                 {
                     Skip();
+                    continue;
                 }
 
-                ProcessComment();
+                if (c == '#')
+                {
+                    ProcessComment();
+                    c = buffer.Peek(0);
+                }
 
                 // If it is a line break, eat it.
 
-                if (analyzer.IsBreak())
+                if (IsBreakChar(c))
                 {
                     SkipLine();
 
@@ -638,22 +705,26 @@ namespace YamlDotNet.Core
         {
             if (analyzer.Check('#'))
             {
+                var buffer = analyzer.Buffer;
                 var start = cursor.Mark();
 
                 // Eat '#'
                 Skip();
 
                 // Eat leading whitespace
-                while (analyzer.IsSpace())
+                while (buffer.Peek(0) == ' ')
                 {
                     Skip();
                 }
 
-                using var textBuilder = StringBuilderPool.Rent();
+                using var textBuilder = RentBuilder();
                 var text = textBuilder.Builder;
-                while (!analyzer.IsBreakOrZero())
+                var c = buffer.Peek(0);
+                while (!IsBreakOrZeroChar(c))
                 {
-                    text.Append(ReadCurrentCharacter());
+                    text.Append(c);
+                    Skip();
+                    c = buffer.Peek(0);
                 }
 
                 if (!SkipComments)
@@ -1302,7 +1373,7 @@ namespace YamlDotNet.Core
             //     '[', ']', '{', '}' and ','
             // ref: https://yaml.org/spec/1.2/spec.html#id2785586
 
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
             while (!analyzer.IsWhiteBreakOrZero())
             {
@@ -1478,13 +1549,13 @@ namespace YamlDotNet.Core
         /// </summary>
         private Scalar ScanBlockScalar(bool isLiteral)
         {
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
 
-            using var leadingBreakBuilder = StringBuilderPool.Rent();
+            using var leadingBreakBuilder = RentBuilder();
             var leadingBreak = leadingBreakBuilder.Builder;
 
-            using var trailingBreaksBuilder = StringBuilderPool.Rent();
+            using var trailingBreaksBuilder = RentBuilder();
             var trailingBreaks = trailingBreaksBuilder.Builder;
 
             var chomping = 0;
@@ -1808,16 +1879,16 @@ namespace YamlDotNet.Core
 
             // Consume the content of the quoted scalar.
 
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
 
-            using var whitespacesBuilder = StringBuilderPool.Rent();
+            using var whitespacesBuilder = RentBuilder();
             var whitespaces = whitespacesBuilder.Builder;
 
-            using var leadingBreakBuilder = StringBuilderPool.Rent();
+            using var leadingBreakBuilder = RentBuilder();
             var leadingBreak = leadingBreakBuilder.Builder;
 
-            using var trailingBreaksBuilder = StringBuilderPool.Rent();
+            using var trailingBreaksBuilder = RentBuilder();
             var trailingBreaks = trailingBreaksBuilder.Builder;
 
             var hasLeadingBlanks = false;
@@ -2115,16 +2186,16 @@ namespace YamlDotNet.Core
 
         private Scalar ScanPlainScalar(ref bool isMultiline)
         {
-            using var valueBuilder = StringBuilderPool.Rent();
+            using var valueBuilder = RentBuilder();
             var value = valueBuilder.Builder;
 
-            using var whitespacesBuilder = StringBuilderPool.Rent();
+            using var whitespacesBuilder = RentBuilder();
             var whitespaces = whitespacesBuilder.Builder;
 
-            using var leadingBreakBuilder = StringBuilderPool.Rent();
+            using var leadingBreakBuilder = RentBuilder();
             var leadingBreak = leadingBreakBuilder.Builder;
 
-            using var trailingBreaksBuilder = StringBuilderPool.Rent();
+            using var trailingBreaksBuilder = RentBuilder();
             var trailingBreaks = trailingBreaksBuilder.Builder;
 
             var hasLeadingBlanks = false;
@@ -2134,6 +2205,7 @@ namespace YamlDotNet.Core
             var end = start;
 
             var key = simpleKeys.Peek();
+            var buffer = analyzer.Buffer;
 
             // Consume the content of the plain scalar.
 
@@ -2148,7 +2220,7 @@ namespace YamlDotNet.Core
 
                 // Check for a comment.
 
-                if (analyzer.Check('#'))
+                if (buffer.Peek(0) == '#')
                 {
                     if (indent < 0 && flowLevel == 0)
                     {
@@ -2157,18 +2229,26 @@ namespace YamlDotNet.Core
                     break;
                 }
 
-                var isAliasValue = analyzer.Check('*') && !(key.IsPossible && key.IsRequired);
+                var isAliasValue = buffer.Peek(0) == '*' && !(key.IsPossible && key.IsRequired);
 
-                // Consume non-blank characters.
-                while (!analyzer.IsWhiteBreakOrZero())
+                // Consume non-blank characters. Each character is peeked once and
+                // classified by value, instead of peeking the buffer repeatedly.
+                var consumedContent = false;
+                while (true)
                 {
+                    var c = buffer.Peek(0);
+                    if (IsWhiteBreakOrZeroChar(c))
+                    {
+                        break;
+                    }
+
                     // Check for indicators that may end a plain scalar.
 
-                    if (analyzer.Check(':') &&
+                    if (c == ':' &&
                         !isAliasValue &&
-                        (analyzer.IsWhiteBreakOrZero(1) ||
-                         (flowLevel > 0 && analyzer.Check(',', 1))) ||
-                        (flowLevel > 0 && analyzer.Check(",[]{}")))
+                        (IsWhiteBreakOrZeroChar(buffer.Peek(1)) ||
+                         (flowLevel > 0 && buffer.Peek(1) == ',')) ||
+                        (flowLevel > 0 && c is ',' or '[' or ']' or '{' or '}'))
                     {
                         if (flowLevel == 0 && !key.IsPossible)
                         {
@@ -2219,27 +2299,34 @@ namespace YamlDotNet.Core
                     }
                     // Copy the character.
 
-                    value.Append(ReadCurrentCharacter());
+                    value.Append(c);
+                    Skip();
+                    consumedContent = true;
+                }
 
+                if (consumedContent)
+                {
                     end = cursor.Mark();
                 }
 
                 // Is it the end?
 
-                if (!(analyzer.IsWhite() || analyzer.IsBreak()))
+                var blank = buffer.Peek(0);
+                if (!(IsWhiteChar(blank) || IsBreakChar(blank)))
                 {
                     break;
                 }
 
                 // Consume blank characters.
 
-                while (analyzer.IsWhite() || analyzer.IsBreak())
+                while (true)
                 {
-                    if (analyzer.IsWhite())
+                    blank = buffer.Peek(0);
+                    if (IsWhiteChar(blank))
                     {
                         // Check for tab character that abuse indentation.
 
-                        if (hasLeadingBlanks && cursor.LineOffset < currentIndent && analyzer.IsTab())
+                        if (hasLeadingBlanks && cursor.LineOffset < currentIndent && blank == '\t')
                         {
                             throw new SyntaxErrorException(start, cursor.Mark(), "While scanning a plain scalar, found a tab character that violate indentation.");
                         }
@@ -2248,14 +2335,11 @@ namespace YamlDotNet.Core
 
                         if (!hasLeadingBlanks)
                         {
-                            whitespaces.Append(ReadCurrentCharacter());
+                            whitespaces.Append(blank);
                         }
-                        else
-                        {
-                            Skip();
-                        }
+                        Skip();
                     }
-                    else
+                    else if (IsBreakChar(blank))
                     {
                         isMultiline = true;
 
@@ -2271,6 +2355,10 @@ namespace YamlDotNet.Core
                         {
                             trailingBreaks.Append(ReadLine());
                         }
+                    }
+                    else
+                    {
+                        break;
                     }
                 }
 
@@ -2326,7 +2414,7 @@ namespace YamlDotNet.Core
         /// </summary>
         private string ScanDirectiveName(in Mark start)
         {
-            using var nameBuilder = StringBuilderPool.Rent();
+            using var nameBuilder = RentBuilder();
             var name = nameBuilder.Builder;
 
             // Consume the directive name.
@@ -2445,7 +2533,7 @@ namespace YamlDotNet.Core
 
         private string ScanTagUri(string? head, Mark start)
         {
-            using var tagBuilder = StringBuilderPool.Rent();
+            using var tagBuilder = RentBuilder();
             var tag = tagBuilder.Builder;
 
             if (head != null && head.Length > 1)
@@ -2590,7 +2678,7 @@ namespace YamlDotNet.Core
 
             // Copy the '!' character.
 
-            using var tagHandleBuilder = StringBuilderPool.Rent();
+            using var tagHandleBuilder = RentBuilder();
             var tagHandle = tagHandleBuilder.Builder;
             tagHandle.Append(ReadCurrentCharacter());
 
